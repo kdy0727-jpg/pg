@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포 근 (POGEUN) | 애완동물 동반 카페 &amp; 펫 라이프스타일 스토어</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: 만년필 필기체 영문 폰트(Great Vibes, Pinyon Script) & 고급스러운 세리프/한글 바탕 조화 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Gowun+Batang:wght@400;700&family=Great+Vibes&family=Noto+Sans+KR:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF6F0',
+                        beige: '#EFE8DD',
+                        sand: '#DFD3C3',
+                        taupe: '#BFA992',
+                        brown: {
+                            light: '#8D6E55',
+                            DEFAULT: '#6B4F3B',
+                            dark: '#422F22',
+                            espresso: '#2B1E16'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', '"Gowun Batang"', 'serif'],
+                        script: ['"Great Vibes"', '"Pinyon Script"', 'cursive'],
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                        batang: ['"Gowun Batang"', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 부드러운 스크롤 및 기본 설정 */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FAF6F0;
+            color: #422F22;
+            font-family: 'Noto Sans KR', sans-serif;
+            overflow-x: hidden;
+        }
+        /* 고급스러운 이미지 호버 줌 효과 */
+        .product-card-img {
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .product-card:hover .product-card-img {
+            transform: scale(1.06);
+        }
+        /* 장바구니 드로어 애니메이션 */
+        .drawer-transition {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EFE8DD;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #BFA992;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8D6E55;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sand selection:text-brown-espresso">
+
+    <!-- 상단 공지 바 -->
+    <div class="bg-brown-espresso text-cream text-xs py-2.5 text-center tracking-widest font-light px-4">
+        신규 회원 가입 시 첫 구매 <span class="font-medium underline underline-offset-4">10% 웰컴 쿠폰</span> 및 5만원 이상 무료배송 혜택을 드립니다.
+    </div>
+
+    <!-- 네비게이션 헤더 -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-sand/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- 모바일 메뉴 버튼 -->
+                <button id="mobile-menu-btn" class="md:hidden text-brown-dark p-2" aria-label="메뉴 열기">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+
+                <!-- 좌측 메뉴 (데스크톱) -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm tracking-wider text-brown-dark">
+                    <a href="#story" class="hover:text-brown-light transition-colors">BRAND</a>
+                    <a href="#shop" class="hover:text-brown-light transition-colors">SHOP</a>
+                    <a href="#collection" class="hover:text-brown-light transition-colors">COLLECTION</a>
+                </nav>
+
+                <!-- 중앙 브랜드 로고 -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-cream border border-sand overflow-hidden flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105">
+                        <!-- 로고 이미지 파일 연결 (같은 폴더에 icon.png 배치) -->
+                        <img src="./icon.png"
+                             onerror="this.src='https://placehold.co/120x120/EFE8DD/6B4F3B?text=POGEUN'"
+                             alt="포 근 마스코트 로고"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex flex-col items-start">
+                        <span class="font-script text-3xl sm:text-4xl text-brown-espresso group-hover:text-brown transition-colors leading-none tracking-wide">
+                            Pogeun
+                        </span>
+                        <span class="font-batang text-[11px] sm:text-xs tracking-[0.35em] text-brown-light mt-0.5 font-bold">포 근 · PET CAFE</span>
+                    </div>
+                </a>
+
+                <!-- 우측 유틸리티 버튼 -->
+                <div class="flex items-center space-x-5 text-brown-dark">
+                    <button onclick="showToast('검색 기능은 준비 중입니다.')" class="hover:text-brown-light transition-colors p-1" aria-label="검색">
+                        <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                    </button>
+                    <button id="cart-open-btn" class="relative hover:text-brown-light transition-colors p-1" aria-label="장바구니">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                        <span id="cart-badge" class="absolute -top-1 -right-2 bg-brown text-cream text-[10px] font-medium w-4 h-4 rounded-full flex items-center justify-center opacity-0 transition-opacity">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-beige border-b border-sand px-6 py-4 space-y-3 text-sm tracking-wider text-brown-dark">
+            <a href="#story" class="block py-1 hover:text-brown-light">BRAND</a>
+            <a href="#shop" class="block py-1 hover:text-brown-light">SHOP</a>
+            <a href="#collection" class="block py-1 hover:text-brown-light">COLLECTION</a>
+        </div>
+    </header>
+
+    <!-- 히어로 섹션 -->
+    <section class="relative w-full min-h-[82vh] flex items-center justify-center overflow-hidden bg-brown-espresso">
+        <!-- 배경 이미지 -->
+        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=2000&q=80"
+             onerror="this.src='https://placehold.co/1920x1080/422F22/FAF6F0?text=MAISON+POOCH'"
+             alt="따뜻한 분위기의 반려견"
+             class="absolute inset-0 w-full h-full object-cover object-center opacity-70 scale-105 animate-[pulse_12s_ease-in-out_infinite]">
+        <!-- 따뜻한 브라운 그라데이션 오버레이 -->
+        <div class="absolute inset-0 bg-gradient-to-t from-brown-espresso/90 via-brown-espresso/35 to-brown-espresso/30"></div>
+
+        <!-- 중앙 텍스트 콘텐츠 -->
+        <div class="relative z-10 text-center px-6 max-w-3xl mx-auto">
+            <p class="font-script text-sand text-4xl sm:text-6xl tracking-wide mb-2">Pogeun Pet Cafe</p>
+            <p class="font-serif italic text-beige/90 text-sm sm:text-base tracking-[0.25em] uppercase mb-5">Dog &amp; Cat Friendly Sanctuary</p>
+            <h1 class="font-batang text-3xl sm:text-5xl lg:text-6xl text-cream leading-tight font-normal tracking-wide mb-6">
+                오늘 하루는<br>우리 아이와 포근하게
+            </h1>
+            <p class="text-beige/90 text-sm sm:text-base font-light leading-relaxed mb-10 max-w-xl mx-auto">
+                고양이, 강아지 마스코트가 반겨주는 애완동물 동반 카페 <strong>포 근(POGEUN)</strong>.<br>
+                정성껏 구워낸 수제·무첨가 간식과 저자극 샴푸, 따뜻한 베이지·브라운 감성의 펫 오브제를 만나보세요.
+            </p>
+            <a href="#shop" class="inline-block px-10 py-4 bg-cream text-brown-espresso text-xs sm:text-sm tracking-[0.2em] uppercase rounded-full hover:bg-sand transition-all duration-300 shadow-lg hover:shadow-xl">
+                Explore Collection
+            </a>
+        </div>
+    </section>
+
+    <!-- 브랜드 스토리 섹션 -->
+    <section id="story" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6 relative">
+                <div class="aspect-[4/3] sm:aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-beige border border-sand">
+                    <!-- 제품 이미지 파일 연결 (같은 폴더에 im1.png 배치) -->
+                    <img id="story-cookie-img"
+                         src="./im1.png"
+                         onerror="this.src='https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=1000&q=80'"
+                         alt="포근 수제 무첨가 간식 발바닥 쿠키"
+                         class="w-full h-full object-cover">
+                </div>
+                <!-- 장식용 플로팅 카드 -->
+                <div class="hidden sm:block absolute -bottom-8 -right-8 bg-cream p-6 rounded-2xl shadow-lg border border-sand max-w-[250px]">
+                    <p class="font-serif text-3xl text-brown font-semibold mb-1">100%</p>
+                    <p class="text-xs text-brown-light leading-relaxed font-batang">수제·무첨가 원칙으로 매일 아침 펫 카페 키친에서 신선하게 구워냅니다.</p>
+                </div>
+            </div>
+            <div class="lg:col-span-6 lg:pl-10 space-y-6">
+                <span class="text-xs tracking-[0.3em] text-brown-light uppercase font-medium">Brand Story &amp; Mascot</span>
+                <h2 class="font-batang text-3xl sm:text-4xl text-brown-espresso leading-snug">
+                    오늘 하루는<br>우리 아이와 포근하게
+                </h2>
+                <div class="w-12 h-px bg-taupe"></div>
+                <p class="text-brown-dark/80 leading-loose font-light text-sm sm:text-base">
+                    <span class="font-script text-2xl text-brown-espresso mr-1">Pogeun</span> <strong>포 근</strong>은
+                    <strong>고양이와 강아지</strong>가 함께 나란히 기대어 쉬는 모습을 마스코트로 삼은 <strong>애완동물 동반 카페</strong>이자 라이프스타일 굿즈 브랜드입니다.
+                </p>
+                <p class="text-brown-dark/80 leading-loose font-light text-sm sm:text-base">
+                    포근의 시그니처 <strong>수제·무첨가 발바닥 쿠키 간식</strong>부터
+                    고양이 수제 간식, 순한 보태니컬 샴푸, 은은한 베이지·브라운 톤의 리빙 오브제까지
+                    반려인과 반려동물이 카페에서 누리는 편안한 휴식을 집에서도 이어가실 수 있도록 준비했습니다.
+                </p>
+                <div class="pt-4 grid grid-cols-3 gap-4 border-t border-sand/80">
+                    <div>
+                        <p class="font-serif text-xl text-brown-espresso font-semibold">Pet Friendly</p>
+                        <p class="text-xs text-brown-light mt-1">애완동물 동반 카페</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-xl text-brown-espresso font-semibold">Dog &amp; Cat</p>
+                        <p class="text-xs text-brown-light mt-1">고양이·강아지 마스코트</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-xl text-brown-espresso font-semibold">Beige &amp; Brown</p>
+                        <p class="text-xs text-brown-light mt-1">따뜻한 시그니처 컬러</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 상품 쇼케이스 섹션 -->
+    <section id="shop" class="py-20 bg-beige/60 border-y border-sand/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 섹션 타이틀 -->
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="font-serif italic text-brown-light text-lg tracking-widest">Curated Selection</span>
+                <h2 class="font-batang text-3xl sm:text-4xl text-brown-espresso mt-2 mb-4">포근 시그니처 컬렉션</h2>
+                <p class="text-sm text-brown-dark/70 font-light">계절의 온기를 담은 포근의 베스트셀러 수제 간식과 리빙 아이템을 만나보세요.</p>
+            </div>
+
+            <!-- 카테고리 필터 탭 -->
+            <div id="category-filters" class="flex flex-wrap justify-center gap-3 mb-12">
+                <button data-category="all" class="filter-btn px-6 py-2.5 rounded-full text-xs tracking-widest uppercase transition-all bg-brown-espresso text-cream shadow-md">All</button>
+                <button data-category="treats" class="filter-btn px-6 py-2.5 rounded-full text-xs tracking-widest uppercase transition-all bg-cream text-brown-dark border border-sand hover:border-brown">Treats (수제간식)</button>
+                <button data-category="walk" class="filter-btn px-6 py-2.5 rounded-full text-xs tracking-widest uppercase transition-all bg-cream text-brown-dark border border-sand hover:border-brown">Walk (산책)</button>
+                <button data-category="living" class="filter-btn px-6 py-2.5 rounded-full text-xs tracking-widest uppercase transition-all bg-cream text-brown-dark border border-sand hover:border-brown">Living (리빙)</button>
+                <button data-category="care" class="filter-btn px-6 py-2.5 rounded-full text-xs tracking-widest uppercase transition-all bg-cream text-brown-dark border border-sand hover:border-brown">Care &amp; Bowl</button>
+                <button data-category="wear" class="filter-btn px-6 py-2.5 rounded-full text-xs tracking-widest uppercase transition-all bg-cream text-brown-dark border border-sand hover:border-brown">Apparel</button>
+            </div>
+
+            <!-- 상품 그리드 -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- JavaScript로 렌더링 됩니다 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 무드 배너 컬렉션 섹션 -->
+    <section id="collection" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- 배너 1 -->
+            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] group cursor-pointer shadow-lg" onclick="filterByCategory('walk')">
+                <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=1200&q=80"
+                     onerror="this.src='https://placehold.co/800x500/8D6E55/FAF6F0?text=Leather+Walk+Set'"
+                     alt="산책 컬렉션"
+                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-brown-espresso/80 via-brown-espresso/20 to-transparent"></div>
+                <div class="absolute bottom-8 left-8 text-cream">
+                    <p class="font-serif italic text-sand text-sm tracking-widest">Autumn Walk</p>
+                    <h3 class="font-batang text-2xl sm:text-3xl mt-1 mb-2">베지터블 레더 산책 세트</h3>
+                    <span class="text-xs tracking-widest uppercase border-b border-cream pb-1">Shop Now</span>
+                </div>
+            </div>
+            <!-- 배너 2 -->
+            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] group cursor-pointer shadow-lg" onclick="filterByCategory('living')">
+                <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=1200&q=80"
+                     onerror="this.src='https://placehold.co/800x500/6B4F3B/FAF6F0?text=Cozy+Home+Living'"
+                     alt="리빙 컬렉션"
+                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-brown-espresso/80 via-brown-espresso/20 to-transparent"></div>
+                <div class="absolute bottom-8 left-8 text-cream">
+                    <p class="font-serif italic text-sand text-sm tracking-widest">Cozy Sanctuary</p>
+                    <h3 class="font-batang text-2xl sm:text-3xl mt-1 mb-2">구름 린넨 쿠션 &amp; 블랭킷</h3>
+                    <span class="text-xs tracking-widest uppercase border-b border-cream pb-1">Shop Now</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 뉴스레터 구독 섹션 -->
+    <section class="py-20 bg-sand/40 border-t border-sand">
+        <div class="max-w-2xl mx-auto px-6 text-center">
+            <span class="font-serif text-brown-light tracking-[0.25em] text-xs uppercase">Newsletter</span>
+            <h2 class="font-batang text-2xl sm:text-3xl text-brown-espresso mt-3 mb-4">계절의 새로운 소식을 받아보세요</h2>
+            <p class="text-sm text-brown-dark/75 font-light mb-8">신제품 출시 소식과 프라이빗 시크릿 할인 혜택을 메일로 전해드립니다.</p>
+            <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 justify-center">
+                <input type="email" required placeholder="이메일 주소를 입력해주세요"
+                       class="flex-1 px-6 py-3.5 rounded-full bg-cream border border-taupe/50 text-sm text-brown-espresso focus:outline-none focus:border-brown placeholder:text-taupe">
+                <button type="submit" class="px-8 py-3.5 rounded-full bg-brown-espresso text-cream text-xs tracking-[0.2em] uppercase hover:bg-brown transition-colors shadow-md">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="bg-brown-espresso text-beige/80 py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 border-b border-brown-dark pb-12">
+            <div class="md:col-span-2 space-y-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-11 h-11 rounded-full bg-cream overflow-hidden flex items-center justify-center shadow-sm">
+                        <img src="./icon.png"
+                             onerror="this.src='https://placehold.co/120x120/EFE8DD/6B4F3B?text=POGEUN'"
+                             alt="포근 로고"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <span class="font-script text-4xl text-cream block leading-none">Pogeun</span>
+                        <p class="font-batang text-xs tracking-[0.35em] text-sand/90 mt-1 font-bold">포 근 · PET CAFE</p>
+                    </div>
+                </div>
+                <p class="text-xs leading-relaxed text-sand/70 max-w-sm font-light">
+                    "오늘 하루는 우리 아이와 포근하게" — 고양이와 강아지 마스코트가 함께하는 애완동물 동반 카페, 포 근(POGEUN)의 프리미엄 간식·케어·리빙 스토어입니다.
+                </p>
+                <div class="flex space-x-4 pt-2 text-sand">
+                    <a href="#" class="hover:text-cream transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram text-lg"></i></a>
+                    <a href="#" class="hover:text-cream transition-colors" aria-label="Pinterest"><i class="fa-brands fa-pinterest text-lg"></i></a>
+                    <a href="#" class="hover:text-cream transition-colors" aria-label="YouTube"><i class="fa-brands fa-youtube text-lg"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-xs tracking-[0.2em] text-cream uppercase mb-4">Customer Care</h4>
+                <ul class="space-y-2.5 text-xs font-light text-sand/80">
+                    <li><a href="#" class="hover:text-cream">자주 묻는 질문 (FAQ)</a></li>
+                    <li><a href="#" class="hover:text-cream">배송 및 교환/반품 안내</a></li>
+                    <li><a href="#" class="hover:text-cream">1:1 맞춤 상담</a></li>
+                    <li><a href="#" class="hover:text-cream">사이즈 가이드</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs tracking-[0.2em] text-cream uppercase mb-4">Contact</h4>
+                <ul class="space-y-2.5 text-xs font-light text-sand/80">
+                    <li>경기 성남시 분당구 정자로 123</li>
+                    <li>CS: 02-1234-5678</li>
+                    <li>Mon - Fri / 10:00 - 18:00</li>
+                    <li>hello@pogeunpet.kr</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row justify-between items-center text-[11px] text-sand/50">
+            <p>&copy; 2026 POGEUN (포 근). All rights reserved.</p>
+            <p class="mt-2 sm:mt-0">Designed with warmth &amp; elegance.</p>
+        </div>
+    </footer>
+
+    <!-- 장바구니 사이드 드로어 -->
+    <div id="cart-overlay" class="fixed inset-0 bg-brown-espresso/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl transform translate-x-full drawer-transition flex flex-col">
+        <!-- 드로어 헤더 -->
+        <div class="flex items-center justify-between px-6 py-5 border-b border-sand">
+            <h3 class="font-batang text-xl text-brown-espresso">장바구니 <span id="cart-count-title" class="text-sm text-brown-light font-sans">(0)</span></h3>
+            <button id="cart-close-btn" class="text-brown-dark hover:text-brown-espresso p-2" aria-label="장바구니 닫기">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+        <!-- 드로어 상품 목록 -->
+        <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+            <!-- JS로 렌더링 -->
+        </div>
+        <!-- 드로어 하단 결제 영역 -->
+        <div class="px-6 py-6 bg-beige/70 border-t border-sand space-y-4">
+            <div class="flex justify-between items-center text-sm text-brown-dark">
+                <span>배송비</span>
+                <span id="cart-shipping" class="font-medium">무료</span>
+            </div>
+            <div class="flex justify-between items-center text-lg font-semibold text-brown-espresso border-t border-sand/80 pt-3">
+                <span class="font-batang">총 결제 금액</span>
+                <span id="cart-total">0원</span>
+            </div>
+            <button onclick="checkout()" class="w-full py-4 bg-brown-espresso text-cream rounded-full text-xs tracking-[0.2em] uppercase hover:bg-brown transition-colors shadow-lg">
+                주문하기 (Checkout)
+            </button>
+        </div>
+    </aside>
+
+    <!-- 상품 상세 모달 -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-brown-espresso/60 backdrop-blur-xs" onclick="closeProductModal()"></div>
+        <div class="relative bg-cream rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2 border border-sand">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-cream/80 text-brown-espresso flex items-center justify-center hover:bg-sand transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="aspect-square bg-beige">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+            </div>
+            <div class="p-8 flex flex-col justify-between">
+                <div>
+                    <span id="modal-category" class="text-[11px] tracking-[0.25em] uppercase text-brown-light"></span>
+                    <h3 id="modal-name" class="font-batang text-2xl text-brown-espresso mt-2 mb-2"></h3>
+                    <p id="modal-price" class="text-xl font-medium text-brown mb-6"></p>
+                    <p id="modal-desc" class="text-sm text-brown-dark/80 leading-relaxed font-light mb-8"></p>
+                </div>
+                <button id="modal-add-btn" class="w-full py-4 bg-brown-espresso text-cream rounded-full text-xs tracking-[0.2em] uppercase hover:bg-brown transition-colors shadow-lg">
+                    장바구니 담기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 토스트 알림 -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-brown-espresso text-cream px-6 py-3 rounded-full shadow-xl text-xs sm:text-sm tracking-wide opacity-0 translate-y-2 transition-all duration-300 pointer-events-none flex items-center space-x-2">
+        <i class="fa-solid fa-check text-sand"></i>
+        <span id="toast-msg"></span>
+    </div>
+
+    <script>
+        // 브랜드 스토리 이미지에 제품 사진(im1.png) 연결 (없을 경우 대체 사진 표시)
+        const storyCookieImg = document.getElementById('story-cookie-img');
+        if (storyCookieImg) {
+            storyCookieImg.src = './im1.png';
+            storyCookieImg.onerror = () => {
+                storyCookieImg.src = 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=1000&q=80';
+            };
+        }
+
+        // 상품 데이터 (포근 시그니처 수제 간식, 고양이 간식, 보태니컬 샴푸, 리빙, 산책, 의류)
+        const products = [
+            {
+                id: 1,
+                name: '포근 수제 무첨가 발바닥 쿠키',
+                category: 'treats',
+                categoryLabel: 'Treats · 수제간식',
+                price: 16000,
+                img: './im1.png',
+                desc: '매일 아침 포근 펫 카페 키친에서 굽는 시그니처 발바닥 쿠키입니다. 방부제·색소·밀가루 없이 국내산 닭가슴살과 단호박, 귀리가루로 만들어 강아지와 고양이 모두 안심하고 즐길 수 있습니다.'
+            },
+            {
+                id: 2,
+                name: '고양이 동결건조 연어 & 치킨 트릿',
+                category: 'treats',
+                categoryLabel: 'Treats · 고양이간식',
+                price: 18500,
+                img: 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=800&q=80',
+                desc: '기호성 높은 신선한 연어와 닭안심을 영하 40도에서 동결건조하여 영양소와 풍미를 그대로 살린 고양이 전용 수제 간식입니다.'
+            },
+            {
+                id: 3,
+                name: '포근 보태니컬 약산성 샴푸 (300ml)',
+                category: 'care',
+                categoryLabel: 'Care · 목욕/케어',
+                price: 29000,
+                img: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80',
+                desc: '예민한 피부를 위한 자연유래 계면활성제와 캐모마일·오트밀 추출물을 담은 약산성 샴푸입니다. 목욕 후 포근하고 은은한 코튼 우드 향이 남습니다.'
+            },
+            {
+                id: 4,
+                name: '카밍 허브 펫 미스트 & 브러시 세트',
+                category: 'care',
+                categoryLabel: 'Care · 그루밍',
+                price: 34000,
+                img: 'https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=800&q=80',
+                desc: '산책 후 정전기와 털 엉킴을 부드럽게 정리해주는 저자극 허브 미스트와 너도밤나무 원목 브러시 구성입니다.'
+            },
+            {
+                id: 5,
+                name: '베지터블 레더 시그니처 리드줄',
+                category: 'walk',
+                categoryLabel: 'Walk · 산책',
+                price: 58000,
+                img: 'https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=800&q=80',
+                desc: '시간이 지날수록 깊은 브라운 광택이 더해지는 이탈리아산 베지터블 가죽과 황동 버클로 제작된 프리미엄 리드줄입니다.'
+            },
+            {
+                id: 6,
+                name: '구름 린넨 라운드 쿠션 (베이지)',
+                category: 'living',
+                categoryLabel: 'Living · 리빙',
+                price: 89000,
+                img: 'https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=80',
+                desc: '통기성이 뛰어난 천연 워싱 린넨 커버와 복원력이 우수한 마이크로화이버 솜으로 포근하게 감싸주는 휴식 공간입니다.'
+            },
+            {
+                id: 7,
+                name: '수제 세라믹 우드 식기 세트',
+                category: 'care',
+                categoryLabel: 'Care & Bowl',
+                price: 46000,
+                img: 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=800&q=80',
+                desc: '아이의 경추 부담을 줄여주는 인체공학적 높이의 월넛 원목 받침과 매트한 크림 세라믹 볼 세트입니다.'
+            },
+            {
+                id: 8,
+                name: '캐시미어 블렌드 케이블 니트',
+                category: 'wear',
+                categoryLabel: 'Apparel · 의류',
+                price: 52000,
+                img: 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80',
+                desc: '따뜻한 오트밀 베이지 컬러와 부드러운 촉감으로 쌀쌀한 날씨 산책 시 포근하게 입기 좋은 데일리 니트입니다.'
+            }
+        ];
+
+        // 상태 관리
+        let currentCategory = 'all';
+        let cart = [];
+
+        // 금액 포맷 함수
+        function formatPrice(price) {
+            return price.toLocaleString('ko-KR') + '원';
+        }
+
+        // 상품 그리드 렌더링
+        function renderProducts(category = 'all') {
+            currentCategory = category;
+            const grid = document.getElementById('product-grid');
+            const filtered = category === 'all' ? products : products.filter(p => p.category === category);
+
+            grid.innerHTML = filtered.map(product => `
+                <article class="product-card group bg-cream rounded-2xl overflow-hidden border border-sand/70 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col">
+                    <div class="relative aspect-square overflow-hidden bg-beige cursor-pointer" onclick="openProductModal(${product.id})">
+                        <img src="${product.img}"
+                             onerror="this.src='https://placehold.co/600x600/EFE8DD/6B4F3B?text=POGEUN'"
+                             alt="${product.name}"
+                             class="product-card-img w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-brown-espresso/0 group-hover:bg-brown-espresso/15 transition-colors duration-300"></div>
+                        <button onclick="event.stopPropagation(); addToCart(${product.id})"
+                                class="absolute bottom-4 right-4 w-11 h-11 rounded-full bg-cream/95 text-brown-espresso shadow-md flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:bg-brown-espresso hover:text-cream"
+                                aria-label="장바구니에 담기">
+                            <i class="fa-solid fa-plus text-sm"></i>
+                        </button>
+                    </div>
+                    <div class="p-5 flex flex-col flex-1 justify-between">
+                        <div>
+                            <p class="text-[11px] tracking-[0.2em] uppercase text-brown-light mb-1.5">${product.categoryLabel}</p>
+                            <h3 class="font-batang text-lg text-brown-espresso leading-snug cursor-pointer hover:text-brown transition-colors" onclick="openProductModal(${product.id})">
+                                ${product.name}
+                            </h3>
+                        </div>
+                        <div class="flex items-center justify-between mt-4 pt-3 border-t border-sand/50">
+                            <span class="font-medium text-brown-dark">${formatPrice(product.price)}</span>
+                            <button onclick="addToCart(${product.id})" class="text-xs tracking-wider uppercase text-brown hover:text-brown-espresso underline underline-offset-4">
+                                Add
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            // 필터 버튼 스타일 업데이트
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.className = 'filter-btn px-6 py-2.5 rounded-full text-xs tracking-widest uppercase transition-all bg-brown-espresso text-cream shadow-md';
+                } else {
+                    btn.className = 'filter-btn px-6 py-2.5 rounded-full text-xs tracking-widest uppercase transition-all bg-cream text-brown-dark border border-sand hover:border-brown';
+                }
+            });
+        }
+
+        // 배너 클릭 시 카테고리 필터링 및 스크롤 이동
+        function filterByCategory(category) {
+            renderProducts(category);
+            document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 장바구니 추가
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`'${product.name}'을(를) 장바구니에 담았습니다.`);
+        }
+
+        // 장바구니 수량 변경
+        function changeQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            updateCartUI();
+        }
+
+        // 장바구니 UI 갱신
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const shipping = subtotal === 0 || subtotal >= 50000 ? 0 : 3000;
+
+            const badge = document.getElementById('cart-badge');
+            badge.textContent = totalQty;
+            badge.classList.toggle('opacity-0', totalQty === 0);
+            document.getElementById('cart-count-title').textContent = `(${totalQty})`;
+
+            const container = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-16 text-brown-light">
+                        <i class="fa-solid fa-bag-shopping text-4xl mb-4 opacity-40"></i>
+                        <p class="font-batang text-base">장바구니가 비어 있습니다.</p>
+                        <p class="text-xs mt-1 font-light">우리 아이를 위한 포근한 아이템을 담아보세요.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex items-center space-x-4 bg-beige/50 p-3 rounded-xl border border-sand/60">
+                        <img src="${item.img}" alt="${item.name}" class="w-18 h-18 w-16 h-16 rounded-lg object-cover bg-cream">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-batang text-sm text-brown-espresso truncate">${item.name}</h4>
+                            <p class="text-xs text-brown mt-1">${formatPrice(item.price)}</p>
+                            <div class="flex items-center space-x-3 mt-2">
+                                <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 rounded-full bg-cream border border-sand text-xs hover:bg-sand">-</button>
+                                <span class="text-xs font-medium">${item.qty}</span>
+                                <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 rounded-full bg-cream border border-sand text-xs hover:bg-sand">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('cart-shipping').textContent = shipping === 0 ? '무료' : formatPrice(shipping);
+            document.getElementById('cart-total').textContent = formatPrice(subtotal + shipping);
+        }
+
+        // 장바구니 열기/닫기
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            if (open) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        // 주문하기
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('장바구니에 담긴 상품이 없습니다.');
+                return;
+            }
+            cart = [];
+            updateCartUI();
+            toggleCart(false);
+            showToast('주문이 정상적으로 접수되었습니다. 포근한 하루 되세요!');
+        }
+
+        // 상품 상세 모달 열기/닫기
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('modal-img').src = product.img;
+            document.getElementById('modal-category').textContent = product.categoryLabel;
+            document.getElementById('modal-name').textContent = product.name;
+            document.getElementById('modal-price').textContent = formatPrice(product.price);
+            document.getElementById('modal-desc').textContent = product.desc;
+            document.getElementById('modal-add-btn').onclick = () => {
+                addToCart(product.id);
+                closeProductModal();
+            };
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 토스트 메시지 표시
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2600);
+        }
+
+        // 이벤트 바인딩
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        document.getElementById('cart-open-btn').addEventListener('click', () => toggleCart(true));
+        document.getElementById('cart-close-btn').addEventListener('click', () => toggleCart(false));
+        document.getElementById('cart-overlay').addEventListener('click', () => toggleCart(false));
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => renderProducts(btn.dataset.category));
+        });
+        document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            e.target.reset();
+            showToast('포근 뉴스레터 구독이 완료되었습니다.');
+        });
+
+        // 초기 렌더링
+        renderProducts('all');
+        updateCartUI();
+    </script>
+</body>
+</html>
